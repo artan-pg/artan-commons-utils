@@ -58,6 +58,21 @@ public class StringUtils {
     public static final String NULL = "null";
 
     /**
+     * Opening delimiter for array string representations.
+     */
+    public static final String ARRAY_START = "{";
+
+    /**
+     * Closing delimiter for array string representations.
+     */
+    public static final String ARRAY_END = "}";
+
+    /**
+     * Separator placed between elements in array string representations.
+     */
+    public static final String ARRAY_ELEMENT_SEPARATOR = COMMA + SPACE;
+
+    /**
      * Carriage return character CR ('\r', Unicode 000d).
      */
     public static final char CR = '\r';
