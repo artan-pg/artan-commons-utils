@@ -23,6 +23,12 @@ import java.util.Comparator;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.StringJoiner;
+
+import static ir.artanpg.commons.utils.StringUtils.ARRAY_ELEMENT_SEPARATOR;
+import static ir.artanpg.commons.utils.StringUtils.ARRAY_END;
+import static ir.artanpg.commons.utils.StringUtils.ARRAY_START;
+import static ir.artanpg.commons.utils.StringUtils.NULL;
 
 /**
  * Provides utility methods for {@link Array} instances.
@@ -85,6 +91,9 @@ public final class ArrayUtils {
      * An empty {@code String} array constant.
      */
     public static final String[] EMPTY_STRING_ARRAY = new String[0];
+
+    private static final int INITIAL_HASH = 7;
+    private static final int MULTIPLIER = 31;
 
     private static final String INPUT_ARRAY_IS_NULL_MESSAGE = "The input array cannot be null";
     private static final String INDEX_ARRAY_IS_INVALID = "Index %d out of bounds for length %d";
@@ -985,6 +994,199 @@ public final class ArrayUtils {
     }
 
     /**
+     * Return a content-based hash code for the given array.
+     *
+     * <p>If {@code array} is {@code null}, this method returns {@code 0}.
+     *
+     * <p>If the array is {@code empty}, the initial hash value is returned.
+     *
+     * @param array the array to calculate the hash code for
+     * @return a content-based hash code for the array, or {@code 0} if it is {@code null}
+     */
+    public static int hashCode(boolean[] array) {
+        if (array == null) return 0;
+
+        int hash = INITIAL_HASH;
+        for (boolean element : array) {
+            hash = MULTIPLIER * hash + Boolean.hashCode(element);
+        }
+
+        return hash;
+    }
+
+    /**
+     * Return a content-based hash code for the given array.
+     *
+     * <p>If {@code array} is {@code null}, this method returns {@code 0}.
+     *
+     * <p>If the array is {@code empty}, the initial hash value is returned.
+     *
+     * @param array the array to calculate the hash code for
+     * @return a content-based hash code for the array, or {@code 0} if it is {@code null}
+     */
+    public static int hashCode(byte[] array) {
+        if (array == null) return 0;
+
+        int hash = INITIAL_HASH;
+        for (byte element : array) {
+            hash = MULTIPLIER * hash + Byte.hashCode(element);
+        }
+
+        return hash;
+    }
+
+    /**
+     * Return a content-based hash code for the given array.
+     *
+     * <p>If {@code array} is {@code null}, this method returns {@code 0}.
+     *
+     * <p>If the array is {@code empty}, the initial hash value is returned.
+     *
+     * @param array the array to calculate the hash code for
+     * @return a content-based hash code for the array, or {@code 0} if it is {@code null}
+     */
+    public static int hashCode(char[] array) {
+        if (array == null) return 0;
+
+        int hash = INITIAL_HASH;
+        for (char element : array) {
+            hash = MULTIPLIER * hash + Character.hashCode(element);
+        }
+
+        return hash;
+    }
+
+    /**
+     * Return a content-based hash code for the given array.
+     *
+     * <p>If {@code array} is {@code null}, this method returns {@code 0}.
+     *
+     * <p>If the array is {@code empty}, the initial hash value is returned.
+     *
+     * @param array the array to calculate the hash code for
+     * @return a content-based hash code for the array, or {@code 0} if it is {@code null}
+     */
+    public static int hashCode(short[] array) {
+        if (array == null) return 0;
+
+        int hash = INITIAL_HASH;
+        for (short element : array) {
+            hash = MULTIPLIER * hash + Short.hashCode(element);
+        }
+
+        return hash;
+    }
+
+    /**
+     * Return a content-based hash code for the given array.
+     *
+     * <p>If {@code array} is {@code null}, this method returns {@code 0}.
+     *
+     * <p>If the array is {@code empty}, the initial hash value is returned.
+     *
+     * @param array the array to calculate the hash code for
+     * @return a content-based hash code for the array, or {@code 0} if it is {@code null}
+     */
+    public static int hashCode(int[] array) {
+        if (array == null) return 0;
+
+        int hash = INITIAL_HASH;
+        for (int element : array) {
+            hash = MULTIPLIER * hash + Integer.hashCode(element);
+        }
+
+        return hash;
+    }
+
+    /**
+     * Return a content-based hash code for the given array.
+     *
+     * <p>If {@code array} is {@code null}, this method returns {@code 0}.
+     *
+     * <p>If the array is {@code empty}, the initial hash value is returned.
+     *
+     * @param array the array to calculate the hash code for
+     * @return a content-based hash code for the array, or {@code 0} if it is {@code null}
+     */
+    public static int hashCode(long[] array) {
+        if (array == null) return 0;
+
+        int hash = INITIAL_HASH;
+        for (long element : array) {
+            hash = MULTIPLIER * hash + Long.hashCode(element);
+        }
+
+        return hash;
+    }
+
+    /**
+     * Return a content-based hash code for the given array.
+     *
+     * <p>If {@code array} is {@code null}, this method returns {@code 0}.
+     *
+     * <p>If the array is {@code empty}, the initial hash value is returned.
+     *
+     * @param array the array to calculate the hash code for
+     * @return a content-based hash code for the array, or {@code 0} if it is {@code null}
+     */
+    public static int hashCode(float[] array) {
+        if (array == null) return 0;
+
+        int hash = INITIAL_HASH;
+        for (float element : array) {
+            hash = MULTIPLIER * hash + Float.hashCode(element);
+        }
+
+        return hash;
+    }
+
+    /**
+     * Return a content-based hash code for the given array.
+     *
+     * <p>If {@code array} is {@code null}, this method returns {@code 0}.
+     *
+     * <p>If the array is {@code empty}, the initial hash value is returned.
+     *
+     * @param array the array to calculate the hash code for
+     * @return a content-based hash code for the array, or {@code 0} if it is {@code null}
+     */
+    public static int hashCode(double[] array) {
+        if (array == null) return 0;
+
+        int hash = INITIAL_HASH;
+        for (double element : array) {
+            hash = MULTIPLIER * hash + Double.hashCode(element);
+        }
+
+        return hash;
+    }
+
+    /**
+     * Return a content-based hash code for the given array.
+     *
+     * <p>If {@code array} is {@code null}, this method returns {@code 0}.
+     *
+     * <p>If the array is {@code empty}, the initial hash value is returned.
+     *
+     * <p>Null elements inside the array are treated as having a hash code of
+     * {@code 0}.
+     *
+     * @param <T>   the component type of the array
+     * @param array the array to calculate the hash code for
+     * @return a content-based hash code for the array, or {@code 0} if it is {@code null}
+     */
+    public static <T> int hashCode(T[] array) {
+        if (array == null) return 0;
+
+        int hash = INITIAL_HASH;
+        for (T element : array) {
+            hash = MULTIPLIER * hash + Objects.hashCode(element);
+        }
+
+        return hash;
+    }
+
+    /**
      * Finds the index of the given value in the array.
      *
      * @param source  the array to search through for the object
@@ -1644,6 +1846,21 @@ public final class ArrayUtils {
         }
 
         return bitSet;
+    }
+
+    /**
+     * Determine whether the given object is an array.
+     *
+     * <p>This method returns {@code true} for both object arrays and
+     * primitive arrays.
+     *
+     * <p>Returns {@code false} if the given value is {@code null}.
+     *
+     * @param value the object to check
+     * @return {@code true} if the object is an array, {@code false} otherwise
+     */
+    public static boolean isArray(Object value) {
+        return value != null && value.getClass().isArray();
     }
 
     /**
@@ -3543,5 +3760,251 @@ public final class ArrayUtils {
         Class<T> type = getComponentType(source);
 
         return (newSize <= 0) ? (T[]) Array.newInstance(type, 0) : Arrays.copyOfRange(source, actualStart, actualEnd);
+    }
+
+    /**
+     * Return a string representation of the contents of the specified array.
+     *
+     * <p>The string representation consists of a list of the array's elements,
+     * enclosed in curly braces ({@code "{}"}). Adjacent elements are separated
+     * by the characters {@code ", "} (a comma followed by a space).
+     *
+     * <p>Returns {@code "null"} if {@code array} is {@code null}.
+     *
+     * <p>Returns {@code "{}"} if {@code array} is {@code empty}.
+     *
+     * @param array the array whose string representation to return
+     * @return a string representation of {@code array}
+     */
+    public static String toString(boolean[] array) {
+        if (array == null) return NULL;
+
+        int length = array.length;
+        if (length == 0) return "{}";
+
+        StringJoiner stringJoiner = new StringJoiner(ARRAY_ELEMENT_SEPARATOR, ARRAY_START, ARRAY_END);
+        for (boolean o : array) {
+            stringJoiner.add(String.valueOf(o));
+        }
+        return stringJoiner.toString();
+    }
+
+    /**
+     * Return a string representation of the contents of the specified array.
+     *
+     * <p>The string representation consists of a list of the array's elements,
+     * enclosed in curly braces ({@code "{}"}). Adjacent elements are separated
+     * by the characters {@code ", "} (a comma followed by a space).
+     *
+     * <p>Returns {@code "null"} if {@code array} is {@code null}.
+     *
+     * <p>Returns {@code "{}"} if {@code array} is {@code empty}.
+     *
+     * @param array the array whose string representation to return
+     * @return a string representation of {@code array}
+     */
+    public static String toString(byte[] array) {
+        if (array == null) return NULL;
+
+        int length = array.length;
+        if (length == 0) return "{}";
+
+        StringJoiner stringJoiner = new StringJoiner(ARRAY_ELEMENT_SEPARATOR, ARRAY_START, ARRAY_END);
+        for (byte o : array) {
+            stringJoiner.add(String.valueOf(o));
+        }
+        return stringJoiner.toString();
+    }
+
+    /**
+     * Return a string representation of the contents of the specified array.
+     *
+     * <p>The string representation consists of a list of the array's elements,
+     * enclosed in curly braces ({@code "{}"}). Adjacent elements are separated
+     * by the characters {@code ", "} (a comma followed by a space). Character
+     * elements are enclosed in single quotes.
+     *
+     * <p>Returns {@code "null"} if {@code array} is {@code null}.
+     *
+     * <p>Returns {@code "{}"} if {@code array} is {@code empty}.
+     *
+     * @param array the array whose string representation to return
+     * @return a string representation of {@code array}
+     */
+    public static String toString(char[] array) {
+        if (array == null) return NULL;
+
+        int length = array.length;
+        if (length == 0) return "{}";
+
+        StringJoiner stringJoiner = new StringJoiner(ARRAY_ELEMENT_SEPARATOR, ARRAY_START, ARRAY_END);
+        for (char o : array) {
+            stringJoiner.add('\'' + String.valueOf(o) + '\'');
+        }
+        return stringJoiner.toString();
+    }
+
+    /**
+     * Return a string representation of the contents of the specified array.
+     *
+     * <p>The string representation consists of a list of the array's elements,
+     * enclosed in curly braces ({@code "{}"}). Adjacent elements are separated
+     * by the characters {@code ", "} (a comma followed by a space).
+     *
+     * <p>Returns {@code "null"} if {@code array} is {@code null}.
+     *
+     * <p>Returns {@code "{}"} if {@code array} is {@code empty}.
+     *
+     * @param array the array whose string representation to return
+     * @return a string representation of {@code array}
+     */
+    public static String toString(short[] array) {
+        if (array == null) return NULL;
+
+        int length = array.length;
+        if (length == 0) return "{}";
+
+        StringJoiner stringJoiner = new StringJoiner(ARRAY_ELEMENT_SEPARATOR, ARRAY_START, ARRAY_END);
+        for (short o : array) {
+            stringJoiner.add(String.valueOf(o));
+        }
+        return stringJoiner.toString();
+    }
+
+    /**
+     * Return a string representation of the contents of the specified array.
+     *
+     * <p>The string representation consists of a list of the array's elements,
+     * enclosed in curly braces ({@code "{}"}). Adjacent elements are separated
+     * by the characters {@code ", "} (a comma followed by a space).
+     *
+     * <p>Returns {@code "null"} if {@code array} is {@code null}.
+     *
+     * <p>Returns {@code "{}"} if {@code array} is {@code empty}.
+     *
+     * @param array the array whose string representation to return
+     * @return a string representation of {@code array}
+     */
+    public static String toString(int[] array) {
+        if (array == null) return NULL;
+
+        int length = array.length;
+        if (length == 0) return "{}";
+
+        StringJoiner stringJoiner = new StringJoiner(ARRAY_ELEMENT_SEPARATOR, ARRAY_START, ARRAY_END);
+        for (int o : array) {
+            stringJoiner.add(String.valueOf(o));
+        }
+        return stringJoiner.toString();
+    }
+
+    /**
+     * Return a string representation of the contents of the specified array.
+     *
+     * <p>The string representation consists of a list of the array's elements,
+     * enclosed in curly braces ({@code "{}"}). Adjacent elements are separated
+     * by the characters {@code ", "} (a comma followed by a space).
+     *
+     * <p>Returns {@code "null"} if {@code array} is {@code null}.
+     *
+     * <p>Returns {@code "{}"} if {@code array} is {@code empty}.
+     *
+     * @param array the array whose string representation to return
+     * @return a string representation of {@code array}
+     */
+    public static String toString(long[] array) {
+        if (array == null) return NULL;
+
+        int length = array.length;
+        if (length == 0) return "{}";
+
+        StringJoiner stringJoiner = new StringJoiner(ARRAY_ELEMENT_SEPARATOR, ARRAY_START, ARRAY_END);
+        for (long o : array) {
+            stringJoiner.add(String.valueOf(o));
+        }
+        return stringJoiner.toString();
+    }
+
+    /**
+     * Return a string representation of the contents of the specified array.
+     *
+     * <p>The string representation consists of a list of the array's elements,
+     * enclosed in curly braces ({@code "{}"}). Adjacent elements are separated
+     * by the characters {@code ", "} (a comma followed by a space).
+     *
+     * <p>Returns {@code "null"} if {@code array} is {@code null}.
+     *
+     * <p>Returns {@code "{}"} if {@code array} is {@code empty}.
+     *
+     * @param array the array whose string representation to return
+     * @return a string representation of {@code array}
+     */
+    public static String toString(float[] array) {
+        if (array == null) return NULL;
+
+        int length = array.length;
+        if (length == 0) return "{}";
+
+        StringJoiner stringJoiner = new StringJoiner(ARRAY_ELEMENT_SEPARATOR, ARRAY_START, ARRAY_END);
+        for (float o : array) {
+            stringJoiner.add(String.valueOf(o));
+        }
+        return stringJoiner.toString();
+    }
+
+    /**
+     * Return a string representation of the contents of the specified array.
+     *
+     * <p>The string representation consists of a list of the array's elements,
+     * enclosed in curly braces ({@code "{}"}). Adjacent elements are separated
+     * by the characters {@code ", "} (a comma followed by a space).
+     *
+     * <p>Returns {@code "null"} if {@code array} is {@code null}.
+     *
+     * <p>Returns {@code "{}"} if {@code array} is {@code empty}.
+     *
+     * @param array the array whose string representation to return
+     * @return a string representation of {@code array}
+     */
+    public static String toString(double[] array) {
+        if (array == null) return NULL;
+
+        int length = array.length;
+        if (length == 0) return "{}";
+
+        StringJoiner stringJoiner = new StringJoiner(ARRAY_ELEMENT_SEPARATOR, ARRAY_START, ARRAY_END);
+        for (double o : array) {
+            stringJoiner.add(String.valueOf(o));
+        }
+        return stringJoiner.toString();
+    }
+
+    /**
+     * Return a string representation of the contents of the specified array.
+     *
+     * <p>The string representation consists of a list of the array's elements,
+     * enclosed in curly braces ({@code "{}"}). Adjacent elements are separated
+     * by the characters {@code ", "} (a comma followed by a space). Elements
+     * that are {@code null} are represented by the string {@code "null"}.
+     *
+     * <p>Returns {@code "null"} if {@code array} is {@code null}.
+     *
+     * <p>Returns {@code "{}"} if {@code array} is {@code empty}.
+     *
+     * @param <T>   the component type of the array
+     * @param array the array whose string representation to return
+     * @return a string representation of {@code array}
+     */
+    public static <T> String toString(T[] array) {
+        if (array == null) return NULL;
+
+        int length = array.length;
+        if (length == 0) return "{}";
+
+        StringJoiner stringJoiner = new StringJoiner(ARRAY_ELEMENT_SEPARATOR, ARRAY_START, ARRAY_END);
+        for (T o : array) {
+            stringJoiner.add(String.valueOf(o));
+        }
+        return stringJoiner.toString();
     }
 }

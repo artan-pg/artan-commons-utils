@@ -38,6 +38,9 @@ import static org.assertj.core.api.BDDAssertions.thenThrownBy;
 @SuppressWarnings("ALL")
 class ArrayUtilsTests {
 
+    private static final int INITIAL_HASH = 7;
+    private static final int MULTIPLIER = 31;
+
     @Nested
     class ConstructorTests {
 
@@ -2544,6 +2547,487 @@ class ArrayUtilsTests {
     }
 
     @Nested
+    class HashCodeBooleanArrayTests {
+
+        @Test
+        @DisplayName("Returns zero for null array")
+        void hashCode_ShouldReturnZero_WhenArrayIsNull() {
+            // given
+
+            // when
+            int result = ArrayUtils.hashCode((boolean[]) null);
+
+            // then
+            then(result).as("Hash code of null array must be zero").isZero();
+        }
+
+        @Test
+        @DisplayName("Returns initial hash for empty array")
+        void hashCode_ShouldReturnInitialHash_WhenArrayIsEmpty() {
+            // given
+            boolean[] array = {};
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code of empty array must be INITIAL_HASH")
+                    .isEqualTo(INITIAL_HASH);
+        }
+
+        @Test
+        @DisplayName("Returns correct hash for non-empty array")
+        void hashCode_ShouldReturnCorrectHash_WhenArrayHasElements() {
+            // given
+            boolean[] array = {true, false};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + Boolean.hashCode(true);
+            expected = MULTIPLIER * expected + Boolean.hashCode(false);
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code must match content-based calculation")
+                    .isEqualTo(expected);
+        }
+    }
+
+    @Nested
+    class HashCodeByteArrayTests {
+
+        @Test
+        @DisplayName("Returns zero for null array")
+        @SuppressWarnings("DataFlowIssue")
+        void hashCode_ShouldReturnZero_WhenArrayIsNull() {
+            // given
+
+            // when
+            int result = ArrayUtils.hashCode((byte[]) null);
+
+            // then
+            then(result).as("Hash code of null array must be zero").isZero();
+        }
+
+        @Test
+        @DisplayName("Returns initial hash for empty array")
+        void hashCodeShouldReturnInitialHash_WhenArrayIsEmpty() {
+            // given
+            byte[] array = {};
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code of empty array must be INITIAL_HASH")
+                    .isEqualTo(INITIAL_HASH);
+        }
+
+        @Test
+        @DisplayName("Returns correct hash for non-empty array")
+        void hashCode_ShouldReturnCorrectHash_WhenArrayHasElements() {
+            // given
+            byte[] array = {1, 2, -1};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + Byte.hashCode((byte) 1);
+            expected = MULTIPLIER * expected + Byte.hashCode((byte) 2);
+            expected = MULTIPLIER * expected + Byte.hashCode((byte) -1);
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code must match content-based calculation")
+                    .isEqualTo(expected);
+        }
+    }
+
+    @Nested
+    class HashCodeCharArrayTests {
+
+        @Test
+        @DisplayName("Returns zero for null array")
+        void hashCode_ShouldReturnZero_WhenArrayIsNull() {
+            // given
+
+            // when
+            int result = ArrayUtils.hashCode((char[]) null);
+
+            // then
+            then(result).as("Hash code of null array must be zero").isZero();
+        }
+
+        @Test
+        @DisplayName("Returns initial hash for empty array")
+        void hashCode_ShouldReturnInitialHash_WhenArrayIsEmpty() {
+            // given
+            char[] array = {};
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code of empty array must be INITIAL_HASH")
+                    .isEqualTo(INITIAL_HASH);
+        }
+
+        @Test
+        @DisplayName("Returns correct hash for non-empty array")
+        void hashCode_ShouldReturnCorrectHash_WhenArrayHasElements() {
+            // given
+            char[] array = {'a', 'b'};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + Character.hashCode('a');
+            expected = MULTIPLIER * expected + Character.hashCode('b');
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result).as("Hash code must match content-based calculation")
+                    .isEqualTo(expected);
+        }
+    }
+
+    @Nested
+    class HashCodeShortArrayTests {
+
+        @Test
+        @DisplayName("Returns zero for null array")
+        @SuppressWarnings("DataFlowIssue")
+        void hashCode_ShouldReturnZero_WhenArrayIsNull() {
+            // given
+
+            // when
+            int result = ArrayUtils.hashCode((short[]) null);
+
+            // then
+            then(result).as("Hash code of null array must be zero").isZero();
+        }
+
+        @Test
+        @DisplayName("Returns initial hash for empty array")
+        void hashCode_ShouldReturnInitialHash_WhenArrayIsEmpty() {
+            // given
+            short[] array = {};
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result).as("Hash code of empty array must be INITIAL_HASH")
+                    .isEqualTo(INITIAL_HASH);
+        }
+
+        @Test
+        @DisplayName("Returns correct hash for non-empty array")
+        void hashCode_ShouldReturnCorrectHash_WhenArrayHasElements() {
+            // given
+            short[] array = {10, -20};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + Short.hashCode((short) 10);
+            expected = MULTIPLIER * expected + Short.hashCode((short) -20);
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code must match content-based calculation")
+                    .isEqualTo(expected);
+        }
+    }
+
+    @Nested
+    class HashCodeIntArrayTests {
+
+        @Test
+        @DisplayName("Returns zero for null array")
+        @SuppressWarnings("DataFlowIssue")
+        void hashCode_ShouldReturnZero_WhenArrayIsNull() {
+            // given
+
+            // when
+            int result = ArrayUtils.hashCode((int[]) null);
+
+            // then
+            then(result).as("Hash code of null array must be zero").isZero();
+        }
+
+        @Test
+        @DisplayName("Returns initial hash for empty array")
+        void hashCode_ShouldReturnInitialHash_WhenArrayIsEmpty() {
+            // given
+            int[] array = {};
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code of empty array must be INITIAL_HASH")
+                    .isEqualTo(INITIAL_HASH);
+        }
+
+        @Test
+        @DisplayName("Returns correct hash for non-empty array")
+        void hashCode_ShouldReturnCorrectHash_WhenArrayHasElements() {
+            // given
+            int[] array = {100, 200, -300};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + Integer.hashCode(100);
+            expected = MULTIPLIER * expected + Integer.hashCode(200);
+            expected = MULTIPLIER * expected + Integer.hashCode(-300);
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code must match content-based calculation")
+                    .isEqualTo(expected);
+        }
+    }
+
+    @Nested
+    class HashCodeLongArrayTests {
+
+        @Test
+        @DisplayName("Returns zero for null array")
+        void hashCode_ShouldReturnZero_WhenArrayIsNull() {
+            // given
+
+            // when
+            int result = ArrayUtils.hashCode((long[]) null);
+
+            // then
+            then(result).as("Hash code of null array must be zero").isZero();
+        }
+
+        @Test
+        @DisplayName("Returns initial hash for empty array")
+        void hashCode_ShouldReturnInitialHash_WhenArrayIsEmpty() {
+            // given
+            long[] array = {};
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code of empty array must be INITIAL_HASH")
+                    .isEqualTo(INITIAL_HASH);
+        }
+
+        @Test
+        @DisplayName("Returns correct hash for non-empty array")
+        void hashCode_ShouldReturnCorrectHash_WhenArrayHasElements() {
+            // given
+            long[] array = {1000L, -2000L};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + Long.hashCode(1000L);
+            expected = MULTIPLIER * expected + Long.hashCode(-2000L);
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code must match content-based calculation")
+                    .isEqualTo(expected);
+        }
+    }
+
+    @Nested
+    class HashCodeFloatArrayTests {
+
+        @Test
+        @DisplayName("Returns zero for null array")
+        void hashCode_ShouldReturnZero_WhenArrayIsNull() {
+            // given
+
+            // when
+            int result = ArrayUtils.hashCode((float[]) null);
+
+            // then
+            then(result).as("Hash code of null array must be zero").isZero();
+        }
+
+        @Test
+        @DisplayName("Returns initial hash for empty array")
+        void hashCode_ShouldReturnInitialHash_WhenArrayIsEmpty() {
+            // given
+            float[] array = {};
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code of empty array must be INITIAL_HASH")
+                    .isEqualTo(INITIAL_HASH);
+        }
+
+        @Test
+        @DisplayName("Returns correct hash for non-empty array")
+        void hashCode_ShouldReturnCorrectHash_WhenArrayHasElements() {
+            // given
+            float[] array = {1.5f, -2.5f};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + Float.hashCode(1.5f);
+            expected = MULTIPLIER * expected + Float.hashCode(-2.5f);
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code must match content-based calculation")
+                    .isEqualTo(expected);
+        }
+    }
+
+    @Nested
+    class HashCodeDoubleArrayTests {
+
+        @Test
+        @DisplayName("Returns zero for null array")
+        void hashCode_ShouldReturnZero_WhenArrayIsNull() {
+            // given
+
+            // when
+            int result = ArrayUtils.hashCode((double[]) null);
+
+            // then
+            then(result).as("Hash code of null array must be zero").isZero();
+        }
+
+        @Test
+        @DisplayName("Returns initial hash for empty array")
+        void hashCode_ShouldReturnInitialHash_WhenArrayIsEmpty() {
+            // given
+            double[] array = {};
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code of empty array must be INITIAL_HASH")
+                    .isEqualTo(INITIAL_HASH);
+        }
+
+        @Test
+        @DisplayName("Returns correct hash for non-empty array")
+        void hashCode_ShouldReturnCorrectHash_WhenArrayHasElements() {
+            // given
+            double[] array = {1.5, -2.5};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + Double.hashCode(1.5);
+            expected = MULTIPLIER * expected + Double.hashCode(-2.5);
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code must match content-based calculation")
+                    .isEqualTo(expected);
+        }
+    }
+
+    @Nested
+    class HashCodeObjectArrayTests {
+
+        @Test
+        @DisplayName("Returns zero for null array")
+        void hashCode_ShouldReturnZero_WhenArrayIsNull() {
+            // given
+
+            // when
+            int result = ArrayUtils.hashCode((Object[]) null);
+
+            // then
+            then(result).as("Hash code of null array must be zero").isZero();
+        }
+
+        @Test
+        @DisplayName("Returns initial hash for empty array")
+        void hashCode_ShouldReturnInitialHash_WhenArrayIsEmpty() {
+            // given
+            Object[] array = {};
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code of empty array must be INITIAL_HASH")
+                    .isEqualTo(INITIAL_HASH);
+        }
+
+        @Test
+        @DisplayName("Returns correct hash for non-empty array")
+        void hashCode_ShouldReturnCorrectHash_WhenArrayHasElements() {
+            // given
+            String[] array = {"a", "b"};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + "a".hashCode();
+            expected = MULTIPLIER * expected + "b".hashCode();
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Hash code must match content-based calculation")
+                    .isEqualTo(expected);
+        }
+
+        @Test
+        @DisplayName("Treats null elements as zero hash")
+        void hashCode_ShouldTreatNullElementsAsZero_WhenArrayContainsNull() {
+            // given
+            Object[] array = {"a", null, "c"};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + "a".hashCode();
+            expected = MULTIPLIER * expected + 0;
+            expected = MULTIPLIER * expected + "c".hashCode();
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("Null elements must contribute zero to the hash")
+                    .isEqualTo(expected);
+        }
+
+        @Test
+        @DisplayName("Returns correct hash when all elements are null")
+        void hashCode_ShouldReturnCorrectHash_WhenAllElementsAreNull() {
+            // given
+            Object[] array = {null, null};
+            int expected = INITIAL_HASH;
+            expected = MULTIPLIER * expected + 0;
+            expected = MULTIPLIER * expected + 0;
+
+            // when
+            int result = ArrayUtils.hashCode(array);
+
+            // then
+            then(result)
+                    .as("All-null array must use zero for each element")
+                    .isEqualTo(expected);
+        }
+    }
+
+    @Nested
     class IndexOfBooleanTests {
 
         @Test
@@ -3858,6 +4342,191 @@ class ArrayUtilsTests {
 
             // then
             then(result.isEmpty()).as("Empty BitSet for fromIndex == length").isTrue();
+        }
+    }
+
+    @Nested
+    class IsArrayTests {
+
+        @Test
+        @DisplayName("Returns false for null value")
+        void IsArray_ShouldReturnFalse_WhenValueIsNull() {
+            // given
+
+            // when
+            boolean result = ArrayUtils.isArray(null);
+
+            // then
+            then(result).as("Null value must not be considered an array").isFalse();
+        }
+
+        @Test
+        @DisplayName("Returns false for non-array object")
+        void IsArray_ShouldReturnFalse_WhenValueIsNonArrayObject() {
+            // given
+            Object value = "not an array";
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("Ordinary object must not be considered an array").isFalse();
+        }
+
+        @Test
+        @DisplayName("Returns false for plain Object instance")
+        void IsArray_ShouldReturnFalse_WhenValueIsPlainObject() {
+            // given
+            Object value = new Object();
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("Plain Object instance must not be considered an array").isFalse();
+        }
+
+        @Test
+        @DisplayName("Returns true for Object array")
+        void IsArray_ShouldReturnTrue_WhenValueIsObjectArray() {
+            // given
+            Object[] value = {"a", "b"};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("Object array must be detected as array").isTrue();
+        }
+
+        @Test
+        @DisplayName("Returns true for empty Object array")
+        void IsArray_ShouldReturnTrue_WhenValueIsEmptyObjectArray() {
+            // given
+            Object[] value = {};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("Empty Object array must still be detected as array").isTrue();
+        }
+
+        @Test
+        @DisplayName("Returns true for boolean array")
+        void IsArray_ShouldReturnTrue_WhenValueIsBooleanArray() {
+            // given
+            boolean[] value = {true, false};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("boolean[] must be detected as array").isTrue();
+        }
+
+        @Test
+        @DisplayName("Returns true for byte array")
+        void IsArray_ShouldReturnTrue_WhenValueIsByteArray() {
+            // given
+            byte[] value = {1, 2};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("byte[] must be detected as array").isTrue();
+        }
+
+        @Test
+        @DisplayName("Returns true for char array")
+        void IsArray_ShouldReturnTrue_WhenValueIsCharArray() {
+            // given
+            char[] value = {'a', 'b'};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("char[] must be detected as array").isTrue();
+        }
+
+        @Test
+        @DisplayName("Returns true for short array")
+        void IsArray_ShouldReturnTrue_WhenValueIsShortArray() {
+            // given
+            short[] value = {10, 20};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("short[] must be detected as array").isTrue();
+        }
+
+        @Test
+        @DisplayName("Returns true for int array")
+        void IsArray_ShouldReturnTrue_WhenValueIsIntArray() {
+            // given
+            int[] value = {100, 200};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("int[] must be detected as array").isTrue();
+        }
+
+        @Test
+        @DisplayName("Returns true for long array")
+        void IsArray_ShouldReturnTrue_WhenValueIsLongArray() {
+            // given
+            long[] value = {1000L, 2000L};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("long[] must be detected as array").isTrue();
+        }
+
+        @Test
+        @DisplayName("Returns true for float array")
+        void IsArray_ShouldReturnTrue_WhenValueIsFloatArray() {
+            // given
+            float[] value = {1.5f, 2.5f};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("float[] must be detected as array").isTrue();
+        }
+
+        @Test
+        @DisplayName("Returns true for double array")
+        void IsArray_ShouldReturnTrue_WhenValueIsDoubleArray() {
+            // given
+            double[] value = {1.5, 2.5};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("double[] must be detected as array").isTrue();
+        }
+
+        @Test
+        @DisplayName("Returns true for empty primitive array")
+        void IsArray_ShouldReturnTrue_WhenValueIsEmptyPrimitiveArray() {
+            // given
+            int[] value = {};
+
+            // when
+            boolean result = ArrayUtils.isArray(value);
+
+            // then
+            then(result).as("Empty primitive array must still be detected as array").isTrue();
         }
     }
 
@@ -8044,6 +8713,410 @@ class ArrayUtilsTests {
 
             // then
             then(result).as("End capped at length").containsExactly("a", "b");
+        }
+    }
+
+    @Nested
+    class ToStringBooleanArrayTests {
+
+        @Test
+        @DisplayName("Returns null string for null array")
+        void ToString_ShouldReturnNullString_WhenArrayIsNull() {
+            // given
+
+            // when
+            String result = ArrayUtils.toString((boolean[]) null);
+
+            // then
+            then(result).as("Null array must produce the string \"null\"").isEqualTo("null");
+        }
+
+        @Test
+        @DisplayName("Returns empty braces for empty array")
+        void ToString_ShouldReturnEmptyBraces_WhenArrayIsEmpty() {
+            // given
+            boolean[] array = {};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Empty array must produce \"{}\"").isEqualTo("{}");
+        }
+
+        @Test
+        @DisplayName("Returns correct representation for non-empty array")
+        void ToString_ShouldReturnCorrectRepresentation_WhenArrayHasElements() {
+            // given
+            boolean[] array = {true, false, true};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Boolean array must be formatted with braces and commas").isEqualTo("{true, false, true}");
+        }
+    }
+
+    @Nested
+    class ToStringByteArrayTests {
+
+        @Test
+        @DisplayName("Returns null string for null array")
+        void ToString_ShouldReturnNullString_WhenArrayIsNull() {
+            // given
+
+            // when
+            String result = ArrayUtils.toString((byte[]) null);
+
+            // then
+            then(result).as("Null array must produce the string \"null\"").isEqualTo("null");
+        }
+
+        @Test
+        @DisplayName("Returns empty braces for empty array")
+        void ToString_ShouldReturnEmptyBraces_WhenArrayIsEmpty() {
+            // given
+            byte[] array = {};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Empty array must produce \"{}\"").isEqualTo("{}");
+        }
+
+        @Test
+        @DisplayName("Returns correct representation for non-empty array")
+        void ToString_ShouldReturnCorrectRepresentation_WhenArrayHasElements() {
+            // given
+            byte[] array = {1, 2, -1};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Byte array must be formatted with braces and commas").isEqualTo("{1, 2, -1}");
+        }
+    }
+
+    @Nested
+    class ToStringCharArrayTests {
+
+        @Test
+        @DisplayName("Returns null string for null array")
+        void ToString_ShouldReturnNullString_WhenArrayIsNull() {
+            // given
+
+            // when
+            String result = ArrayUtils.toString((char[]) null);
+
+            // then
+            then(result).as("Null array must produce the string \"null\"").isEqualTo("null");
+        }
+
+        @Test
+        @DisplayName("Returns empty braces for empty array")
+        void ToString_ShouldReturnEmptyBraces_WhenArrayIsEmpty() {
+            // given
+            char[] array = {};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Empty array must produce \"{}\"").isEqualTo("{}");
+        }
+
+        @Test
+        @DisplayName("Returns quoted characters for non-empty array")
+        void ToString_ShouldReturnQuotedCharacters_WhenArrayHasElements() {
+            // given
+            char[] array = {'a', 'b', 'c'};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Char array elements must be enclosed in single quotes").isEqualTo("{'a', 'b', 'c'}");
+        }
+    }
+
+    @Nested
+    class ToStringShortArrayTests {
+
+        @Test
+        @DisplayName("Returns null string for null array")
+        void ToString_ShouldReturnNullString_WhenArrayIsNull() {
+            // given
+
+            // when
+            String result = ArrayUtils.toString((short[]) null);
+
+            // then
+            then(result).as("Null array must produce the string \"null\"").isEqualTo("null");
+        }
+
+        @Test
+        @DisplayName("Returns empty braces for empty array")
+        void ToString_ShouldReturnEmptyBraces_WhenArrayIsEmpty() {
+            // given
+            short[] array = {};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Empty array must produce \"{}\"").isEqualTo("{}");
+        }
+
+        @Test
+        @DisplayName("Returns correct representation for non-empty array")
+        void ToString_ShouldReturnCorrectRepresentation_WhenArrayHasElements() {
+            // given
+            short[] array = {10, -20, 30};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Short array must be formatted with braces and commas").isEqualTo("{10, -20, 30}");
+        }
+    }
+
+    @Nested
+    class ToStringIntArrayTests {
+
+        @Test
+        @DisplayName("Returns null string for null array")
+        void ToString_ShouldReturnNullString_WhenArrayIsNull() {
+            // given
+
+            // when
+            String result = ArrayUtils.toString((int[]) null);
+
+            // then
+            then(result).as("Null array must produce the string \"null\"").isEqualTo("null");
+        }
+
+        @Test
+        @DisplayName("Returns empty braces for empty array")
+        void ToString_ShouldReturnEmptyBraces_WhenArrayIsEmpty() {
+            // given
+            int[] array = {};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Empty array must produce \"{}\"").isEqualTo("{}");
+        }
+
+        @Test
+        @DisplayName("Returns correct representation for non-empty array")
+        void ToString_ShouldReturnCorrectRepresentation_WhenArrayHasElements() {
+            // given
+            int[] array = {100, 200, -300};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Int array must be formatted with braces and commas").isEqualTo("{100, 200, -300}");
+        }
+    }
+
+    @Nested
+    class ToStringLongArrayTests {
+
+        @Test
+        @DisplayName("Returns null string for null array")
+        void ToString_ShouldReturnNullString_WhenArrayIsNull() {
+            // given
+
+            // when
+            String result = ArrayUtils.toString((long[]) null);
+
+            // then
+            then(result).as("Null array must produce the string \"null\"").isEqualTo("null");
+        }
+
+        @Test
+        @DisplayName("Returns empty braces for empty array")
+        void ToString_ShouldReturnEmptyBraces_WhenArrayIsEmpty() {
+            // given
+            long[] array = {};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Empty array must produce \"{}\"").isEqualTo("{}");
+        }
+
+        @Test
+        @DisplayName("Returns correct representation for non-empty array")
+        void ToString_ShouldReturnCorrectRepresentation_WhenArrayHasElements() {
+            // given
+            long[] array = {1000L, -2000L};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Long array must be formatted with braces and commas").isEqualTo("{1000, -2000}");
+        }
+    }
+
+    @Nested
+    class ToStringFloatArrayTests {
+
+        @Test
+        @DisplayName("Returns null string for null array")
+        void ToString_ShouldReturnNullString_WhenArrayIsNull() {
+            // given
+
+            // when
+            String result = ArrayUtils.toString((float[]) null);
+
+            // then
+            then(result).as("Null array must produce the string \"null\"").isEqualTo("null");
+        }
+
+        @Test
+        @DisplayName("Returns empty braces for empty array")
+        void ToString_ShouldReturnEmptyBraces_WhenArrayIsEmpty() {
+            // given
+            float[] array = {};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Empty array must produce \"{}\"").isEqualTo("{}");
+        }
+
+        @Test
+        @DisplayName("Returns correct representation for non-empty array")
+        void ToString_ShouldReturnCorrectRepresentation_WhenArrayHasElements() {
+            // given
+            float[] array = {1.5f, -2.5f};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Float array must be formatted with braces and commas").isEqualTo("{1.5, -2.5}");
+        }
+    }
+
+    @Nested
+    class ToStringDoubleArrayTests {
+
+        @Test
+        @DisplayName("Returns null string for null array")
+        void ToString_ShouldReturnNullString_WhenArrayIsNull() {
+            // given
+
+            // when
+            String result = ArrayUtils.toString((double[]) null);
+
+            // then
+            then(result).as("Null array must produce the string \"null\"").isEqualTo("null");
+        }
+
+        @Test
+        @DisplayName("Returns empty braces for empty array")
+        void ToString_ShouldReturnEmptyBraces_WhenArrayIsEmpty() {
+            // given
+            double[] array = {};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Empty array must produce \"{}\"").isEqualTo("{}");
+        }
+
+        @Test
+        @DisplayName("Returns correct representation for non-empty array")
+        void ToString_ShouldReturnCorrectRepresentation_WhenArrayHasElements() {
+            // given
+            double[] array = {1.5, -2.5};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Double array must be formatted with braces and commas").isEqualTo("{1.5, -2.5}");
+        }
+    }
+
+    @Nested
+    class ToStringObjectArrayTests {
+
+        @Test
+        @DisplayName("Returns null string for null array")
+        void ToString_ShouldReturnNullString_WhenArrayIsNull() {
+            // given
+
+            // when
+            String result = ArrayUtils.toString((Object[]) null);
+
+            // then
+            then(result).as("Null array must produce the string \"null\"").isEqualTo("null");
+        }
+
+        @Test
+        @DisplayName("Returns empty braces for empty array")
+        void ToString_ShouldReturnEmptyBraces_WhenArrayIsEmpty() {
+            // given
+            Object[] array = {};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Empty array must produce \"{}\"").isEqualTo("{}");
+        }
+
+        @Test
+        @DisplayName("Returns correct representation for non-empty array")
+        void ToString_ShouldReturnCorrectRepresentation_WhenArrayHasElements() {
+            // given
+            String[] array = {"a", "b", "c"};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Object array must be formatted with braces and commas").isEqualTo("{a, b, c}");
+        }
+
+        @Test
+        @DisplayName("Renders null elements as the string null")
+        void ToString_ShouldRenderNullElementsAsNull_WhenArrayContainsNull() {
+            // given
+            Object[] array = {"a", null, "c"};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("Null elements must appear as the literal \"null\"").isEqualTo("{a, null, c}");
+        }
+
+        @Test
+        @DisplayName("Returns correct representation when all elements are null")
+        void ToString_ShouldReturnCorrectRepresentation_WhenAllElementsAreNull() {
+            // given
+            Object[] array = {null, null};
+
+            // when
+            String result = ArrayUtils.toString(array);
+
+            // then
+            then(result).as("All-null array must show \"null\" for each element").isEqualTo("{null, null}");
         }
     }
 
