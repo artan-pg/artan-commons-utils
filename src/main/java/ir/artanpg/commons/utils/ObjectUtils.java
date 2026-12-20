@@ -172,6 +172,10 @@ public final class ObjectUtils {
      * {@code null} values and arrays correctly.
      *
      * <p>This method is null-safe and uses deep equality for arrays.
+     * Arrays are considered equal only when they have compatible types;
+     * comparing arrays of different types (for example, a primitive array
+     * and an object array, or arrays of different primitive types) returns
+     * {@code false} instead of throwing an exception.
      *
      * @param a the first object
      * @param b the second object
@@ -182,10 +186,13 @@ public final class ObjectUtils {
         if (a == null || b == null) return false;
         if (a.equals(b)) return true;
 
-        if (a instanceof Object[] objects) return Arrays.deepEquals(objects, (Object[]) b);
+        if (a instanceof Object[] objects) {
+            return b instanceof Object[] other && Arrays.deepEquals(objects, other);
+        }
 
-        BiPredicate<Object, Object> comparator = PRIMITIVE_ARRAY_EQUALS.get(a.getClass());
-        return comparator != null && comparator.test(a, b);
+        Class<?> type = a.getClass();
+        BiPredicate<Object, Object> comparator = PRIMITIVE_ARRAY_EQUALS.get(type);
+        return comparator != null && b.getClass() == type && comparator.test(a, b);
     }
 
     /**

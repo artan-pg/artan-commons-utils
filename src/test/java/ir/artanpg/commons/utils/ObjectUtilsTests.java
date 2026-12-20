@@ -554,6 +554,86 @@ class ObjectUtilsTests {
                     .as("Arrays with different lengths should not match")
                     .isFalse();
         }
+
+        @Test
+        @DisplayName("Should return false when primitive array types differ")
+        void equals_ShouldReturnFalse_WhenPrimitiveArrayTypesDiffer() {
+            // given
+            int[] a = {1, 2};
+            long[] b = {1L, 2L};
+
+            // when & then
+            assertThat(ObjectUtils.equals(a, b))
+                    .as("Different primitive array types should not match")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(b, a))
+                    .as("Different primitive array types should not match in reverse")
+                    .isFalse();
+        }
+
+        @Test
+        @DisplayName("Should return false when primitive array is compared to a non-array")
+        void equals_ShouldReturnFalse_WhenPrimitiveArrayComparedToNonArray() {
+            // given
+            int[] array = {1, 2};
+            String notArray = "not an array";
+
+            // when & then
+            assertThat(ObjectUtils.equals(array, notArray))
+                    .as("Primitive array should not equal a non-array")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(notArray, array))
+                    .as("A non-array should not equal a primitive array")
+                    .isFalse();
+        }
+
+        @Test
+        @DisplayName("Should return false when object array is compared to a non-array")
+        void equals_ShouldReturnFalse_WhenObjectArrayComparedToNonArray() {
+            // given
+            Object[] array = {"a", "b"};
+            String notArray = "not an array";
+
+            // when & then
+            assertThat(ObjectUtils.equals(array, notArray))
+                    .as("Object array should not equal a non-array")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(notArray, array))
+                    .as("A non-array should not equal an object array")
+                    .isFalse();
+        }
+
+        @Test
+        @DisplayName("Should return false when object array is compared to a primitive array")
+        void equals_ShouldReturnFalse_WhenObjectArrayComparedToPrimitiveArray() {
+            // given
+            Object[] objectArray = {1, 2};
+            int[] primitiveArray = {1, 2};
+
+            // when & then
+            assertThat(ObjectUtils.equals(objectArray, primitiveArray))
+                    .as("Object array should not equal a primitive array")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(primitiveArray, objectArray))
+                    .as("Primitive array should not equal an object array")
+                    .isFalse();
+        }
+
+        @Test
+        @DisplayName("Should return true when reference array types are compatible")
+        void equals_ShouldReturnTrue_WhenReferenceArrayTypesAreCompatible() {
+            // given
+            String[] a = {"a", "b"};
+            Object[] b = {"a", "b"};
+
+            // when
+            boolean result = ObjectUtils.equals(a, b);
+
+            // then
+            assertThat(result)
+                    .as("Covariant reference arrays with equal contents should match")
+                    .isTrue();
+        }
     }
 
     @Nested
