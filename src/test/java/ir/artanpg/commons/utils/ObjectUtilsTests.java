@@ -474,6 +474,86 @@ class ObjectUtilsTests {
                     .as("double arrays equal")
                     .isTrue();
         }
+
+        @Test
+        @DisplayName("Should return false for all primitive array types when not equal")
+        void equals_ShouldReturnFalse_WhenAllPrimitiveArrayTypesAreNotEqual() {
+            // given
+            boolean[] boolA = {true, false};
+            boolean[] boolB = {false, true};
+            byte[] byteA = {1, 2};
+            byte[] byteB = {2, 3};
+            char[] charA = {'a', 'b'};
+            char[] charB = {'b', 'c'};
+            short[] shortA = {1, 2};
+            short[] shortB = {2, 3};
+            int[] intA = {1, 2};
+            int[] intB = {2, 3};
+            long[] longA = {1L, 2L};
+            long[] longB = {2L, 3L};
+            float[] floatA = {1.0f, 2.0f};
+            float[] floatB = {2.0f, 3.0f};
+            double[] doubleA = {1.0, 2.0};
+            double[] doubleB = {2.0, 3.0};
+
+            // when & then
+            assertThat(ObjectUtils.equals(boolA, boolB))
+                    .as("boolean arrays not equal")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(byteA, byteB))
+                    .as("byte arrays not equal")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(charA, charB))
+                    .as("char arrays not equal")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(shortA, shortB))
+                    .as("short arrays not equal")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(intA, intB))
+                    .as("int arrays not equal")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(longA, longB))
+                    .as("long arrays not equal")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(floatA, floatB))
+                    .as("float arrays not equal")
+                    .isFalse();
+            assertThat(ObjectUtils.equals(doubleA, doubleB))
+                    .as("double arrays not equal")
+                    .isFalse();
+        }
+
+        @Test
+        @DisplayName("Should return false for object arrays that are not deeply equal")
+        void equals_ShouldReturnFalse_WhenObjectArraysAreNotDeeplyEqual() {
+            // given
+            Object[] a = {"a", "b"};
+            Object[] b = {"a", "c"};
+
+            // when
+            boolean result = ObjectUtils.equals(a, b);
+
+            // then
+            assertThat(result)
+                    .as("Deep non-equal arrays should not match")
+                    .isFalse();
+        }
+
+        @Test
+        @DisplayName("Should return false for object arrays with different lengths")
+        void equals_ShouldReturnFalse_WhenObjectArraysHaveDifferentLengths() {
+            // given
+            Object[] a = {"a", "b"};
+            Object[] b = {"a"};
+
+            // when
+            boolean result = ObjectUtils.equals(a, b);
+
+            // then
+            assertThat(result)
+                    .as("Arrays with different lengths should not match")
+                    .isFalse();
+        }
     }
 
     @Nested
